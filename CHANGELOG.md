@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+### [1.12.0](https://github.com/plus3it/actions-workflows/releases/tag/1.12.0)
+
+**Released**: 2026.12.17
+
+*   Adds a `release-version` input to the reusable release workflow and the release action, for repositories that don't keep their version in `.bumpversion.cfg`
+*   Documents the inputs of every reusable workflow in the README, including the salt test workflows, and updates the README example refs with each release
+*   Dependency Updates
+    *   softprops/action-gh-release 3.0.5
+    *   reviewdog/action-actionlint 1.85.0
+    *   tardigrade-ci 0.34.0
+
 ### [1.11.1](https://github.com/plus3it/actions-workflows/releases/tag/1.11.1)
 
 **Released**: 2026.09.28

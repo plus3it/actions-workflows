@@ -48,7 +48,7 @@ concurrency:
 
 jobs:
   lint:
-    uses: plus3it/actions-workflows/.github/workflows/lint.yml@1.11.1
+    uses: plus3it/actions-workflows/.github/workflows/lint.yml@1.12.0
 ```
 
 ### `test`
@@ -74,7 +74,7 @@ concurrency:
 
 jobs:
   test:
-    uses: plus3it/actions-workflows/.github/workflows/test.yml@1.11.1
+    uses: plus3it/actions-workflows/.github/workflows/test.yml@1.12.0
 ```
 
 ### `test-salt-linux`
@@ -115,7 +115,7 @@ jobs:
         salt-os-version:
           - 8
           - 9
-    uses: plus3it/actions-workflows/.github/workflows/test-salt-linux.yml@1.11.1
+    uses: plus3it/actions-workflows/.github/workflows/test-salt-linux.yml@1.12.0
     with:
       salt-os-version: ${{ matrix.salt-os-version }}
       salt-state: example
@@ -158,7 +158,7 @@ jobs:
         salt-os-version:
           - windows-2019
           - windows-2022
-    uses: plus3it/actions-workflows/.github/workflows/test-salt-windows.yml@1.11.1
+    uses: plus3it/actions-workflows/.github/workflows/test-salt-windows.yml@1.12.0
     with:
       salt-os-version: ${{ matrix.salt-os-version }}
       salt-state: example
@@ -224,7 +224,7 @@ jobs:
           - rhel8
           - rhel9
           - ol9
-    uses: plus3it/actions-workflows/.github/workflows/test-terrafirm-integration.yml@1.11.1
+    uses: plus3it/actions-workflows/.github/workflows/test-terrafirm-integration.yml@1.12.0
     with:
       source-build: ${{ matrix.source-build }}
       watchmaker-git-url: ${{ github.event.inputs.watchmaker-git-url }}
@@ -275,7 +275,7 @@ on:
 
 jobs:
   release:
-    uses: plus3it/actions-workflows/.github/workflows/release.yml@1.11.1
+    uses: plus3it/actions-workflows/.github/workflows/release.yml@1.12.0
     secrets:
       release-token: ${{ secrets.GH_RELEASES_TOKEN }}
 ```
@@ -309,7 +309,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: plus3it/actions-workflows/.github/actions/release@1.11.1
+      - uses: plus3it/actions-workflows/.github/actions/release@1.12.0
         with:
           release-token: ${{ secrets.GH_RELEASES_TOKEN }}
 ```
