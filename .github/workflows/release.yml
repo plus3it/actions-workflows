@@ -34,6 +34,11 @@ on:
         default: false
         required: false
         type: boolean
+      release-version:
+        description: Version to release. Defaults to `current_version` in `.bumpversion.cfg`
+        default: ""
+        required: false
+        type: string
     secrets:
       release-token:
         description: Token with permissions to create GitHub Releases
@@ -94,3 +99,4 @@ jobs:
           draft: ${{ inputs.draft }}
           prerelease: ${{ inputs.prerelease }}
           release-token: ${{ secrets.release-token }}
+          release-version: ${{ inputs.release-version }}

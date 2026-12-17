@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       salt-os-version:
-        description: Github Windows runner to run the tests on, see <https://docs.github.com/en/actions/using-github-hosted-runners/about-github-hosted-runners#supported-runners-and-hardware-resources>
+        description: Runner to run the tests on. The value `windows-2019` runs on the CodeBuild-hosted runner. Any other value is a GitHub-hosted runner label, see <https://docs.github.com/en/actions/using-github-hosted-runners/about-github-hosted-runners#supported-runners-and-hardware-resources>
         required: true
         type: string
       salt-state:
