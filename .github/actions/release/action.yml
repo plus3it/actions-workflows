@@ -16,6 +16,10 @@ inputs:
   release-token:
     description: Token with permissions to create GitHub Releases
     required: true
+  release-version:
+    description: Version to release. Defaults to `current_version` in `.bumpversion.cfg`
+    required: false
+    default: ""
 outputs:
   release-condition:
     description: Whether the release was created or not
@@ -26,11 +30,16 @@ runs:
     - name: Test release condition
       id: release
       shell: bash
+      env:
+        INPUT_RELEASE_VERSION: ${{ inputs.release-version }}
       run: |
         set -eu -o pipefail
         RELEASE=false
         PRIOR_VERSION=$(git describe --abbrev=0 --tags || true)
-        RELEASE_VERSION=$(grep -E "current_version\s*=" .bumpversion.cfg | sed 's/^.*= //' )
+        RELEASE_VERSION="${INPUT_RELEASE_VERSION}"
+        if [[ -z "$RELEASE_VERSION" ]]; then
+          RELEASE_VERSION=$(grep -E "current_version\s*=" .bumpversion.cfg | sed 's/^.*= //' )
+        fi
         if [[ "$PRIOR_VERSION" != "$RELEASE_VERSION" ]]; then RELEASE=true; fi
         echo "condition=${RELEASE}"
         echo "version=${RELEASE_VERSION}"

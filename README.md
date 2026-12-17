@@ -246,6 +246,9 @@ Inputs:
   Defaults to `lint`.
 * `prerelease`: Marks the GitHub Release as a prerelease. Defaults to `false`.
 * `draft`: Creates the GitHub Release as a draft. Defaults to `false`.
+* `release-version`: Version to release, also used as the tag name. Defaults to
+  `current_version` in `.bumpversion.cfg`. Use it when the version comes from
+  somewhere else, for example a pinned image version.
 
 Outputs:
 
@@ -285,6 +288,8 @@ Inputs:
 * `prerelease`: Optional. Marks the GitHub Release as a prerelease. Defaults to `false`.
 * `draft`: Optional. Creates the GitHub Release as a draft. Defaults to `false`.
 * `release-token`: Required. Token with permissions to create GitHub Releases.
+* `release-version`: Optional. Version to release, also used as the tag name.
+  Defaults to `current_version` in `.bumpversion.cfg`.
 
 ```yaml
 name: Create GitHub Release
