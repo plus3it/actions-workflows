@@ -48,7 +48,7 @@ concurrency:
 
 jobs:
   lint:
-    uses: plus3it/actions-workflows/.github/workflows/lint.yml@v1
+    uses: plus3it/actions-workflows/.github/workflows/lint.yml@1.11.1
 ```
 
 ### `test`
@@ -74,7 +74,7 @@ concurrency:
 
 jobs:
   test:
-    uses: plus3it/actions-workflows/.github/workflows/test.yml@v1
+    uses: plus3it/actions-workflows/.github/workflows/test.yml@1.11.1
 ```
 
 ### `test-salt-linux`
@@ -224,7 +224,7 @@ jobs:
           - rhel8
           - rhel9
           - ol9
-    uses: plus3it/actions-workflows/.github/workflows/test-terrafirm-integration.yml@<ref>
+    uses: plus3it/actions-workflows/.github/workflows/test-terrafirm-integration.yml@1.11.1
     with:
       source-build: ${{ matrix.source-build }}
       watchmaker-git-url: ${{ github.event.inputs.watchmaker-git-url }}
@@ -272,7 +272,7 @@ on:
 
 jobs:
   release:
-    uses: plus3it/actions-workflows/.github/workflows/release.yml@v1
+    uses: plus3it/actions-workflows/.github/workflows/release.yml@1.11.1
     secrets:
       release-token: ${{ secrets.GH_RELEASES_TOKEN }}
 ```
@@ -304,7 +304,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: plus3it/actions-workflows/.github/actions/release@v1
+      - uses: plus3it/actions-workflows/.github/actions/release@1.11.1
         with:
           release-token: ${{ secrets.GH_RELEASES_TOKEN }}
 ```
