@@ -1,5 +1,5 @@
 # actions-workflows
-Repository of plus3it reusable worfklows for GitHub Actions.
+Repository of Plus3 IT reusable workflows for GitHub Actions.
 
 This project publishes reusable workflows for the Plus3IT organization. All reusable
 workflows are located in the directory [.github/workflows](.github/workflows).
@@ -31,7 +31,7 @@ Inputs:
 An example of calling the reusable `lint` workflow:
 
 ```yaml
-name: Run lint and static analyis checks
+name: Run lint and static analysis checks
 on:
   pull_request:
 
