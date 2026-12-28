@@ -39,4 +39,4 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Check workflow files
-        uses: reviewdog/action-actionlint@baca625080939c679f32b67cc19d618524b0adc2
+        uses: reviewdog/action-actionlint@d45c560fb3782db3d1dfa463ee1922f9ece3efa5
